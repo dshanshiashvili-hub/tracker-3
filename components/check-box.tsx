@@ -14,7 +14,7 @@ export function CheckBox({ checked, onToggle, size = 28 }: CheckBoxProps) {
 
   useEffect(() => {
     Animated.parallel([
-      Animated.spring(scale, { toValue: checked ? 0.9 : 1, useNativeDriver: true, friction: 5 }),
+      Animated.spring(scale, { toValue: checked ? 0.9 : 1, useNativeDriver: false, friction: 5 }),
       Animated.timing(fill, { toValue: checked ? 1 : 0, duration: 150, useNativeDriver: false }),
     ]).start();
   }, [checked]);
@@ -24,8 +24,8 @@ export function CheckBox({ checked, onToggle, size = 28 }: CheckBoxProps) {
 
   const handlePress = () => {
     Animated.sequence([
-      Animated.spring(scale, { toValue: 0.85, useNativeDriver: true, friction: 5 }),
-      Animated.spring(scale, { toValue: 1, useNativeDriver: true, friction: 5 }),
+      Animated.spring(scale, { toValue: 0.85, useNativeDriver: false, friction: 5 }),
+      Animated.spring(scale, { toValue: 1, useNativeDriver: false, friction: 5 }),
     ]).start();
     onToggle();
   };
