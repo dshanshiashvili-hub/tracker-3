@@ -16,7 +16,7 @@ export default function StatsScreen() {
           <View style={styles.logo}>
             <Text style={styles.logoText}>✦</Text>
           </View>
-          <Text style={styles.wellDone}>Well done</Text>
+          <Text style={styles.wellDone}>Well done :)</Text>
         </View>
         <View style={styles.grid}>
           <View style={styles.gridRow}>
