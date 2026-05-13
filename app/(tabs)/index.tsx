@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
@@ -16,6 +16,7 @@ export default function TodayScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <SectionHeader title="Today" subtitle={subtitle} />
+      <Text style={styles.greeting}>Good morning</Text>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         {habits.length === 0 ? (
           <EmptyState
@@ -45,4 +46,10 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   content: { paddingBottom: 32 },
   list: { marginTop: 4 },
+  greeting: {
+    fontSize: 15,
+    color: '#999999',
+    paddingHorizontal: 20,
+    paddingBottom: 12,
+  },
 });
